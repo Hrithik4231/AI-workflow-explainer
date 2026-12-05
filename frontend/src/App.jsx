@@ -6,7 +6,6 @@ import Intro from "./components/Intro";
 import PromptInput from "./components/PromptInput";
 import Controls from "./components/Controls";
 import WorkflowCard from "./components/WorkflowCard";
-import Summary from "./components/Summary";
 
 export default function App() {
   const [meta, setMeta] = useState(null);
@@ -63,9 +62,6 @@ export default function App() {
     return () => window.removeEventListener("keydown", onKey);
   }, [runs, next, back]);
 
-  const finished = runs && step >= total;
-  const last = (events) => events[events.length - 1]?.output;
-
   return (
     <div className="min-h-screen pb-16">
       <header className="bg-gradient-to-br from-blue-600 via-indigo-600 to-violet-600 text-white">
@@ -96,7 +92,6 @@ export default function App() {
               <WorkflowCard fw="langchain" meta={meta.langchain} events={runs.langchain} count={step} />
               <WorkflowCard fw="langgraph" meta={meta.langgraph} events={runs.langgraph} count={step} />
             </div>
-            {finished && <Summary answers={{ langchain: last(runs.langchain), langgraph: last(runs.langgraph) }} />}
           </div>
         </div>
       )}
